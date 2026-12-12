@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#12312f">
-  <title>محمد وآية | دعوة زفاف</title>
+  <meta name="theme-color" content="#090611">
+  <title>محمد وآية | دعوة زفاف ملكية</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    @import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap");
 
     :root {
-      --emerald: #12312f;
-      --emerald-soft: #1d4541;
-      --gold: #c9a86a;
-      --gold-light: #ead8ac;
-      --ivory: #f8f4ea;
-      --ink: #1d2928;
-      --muted: #68726f;
-      --white: #fffefa;
+      --night: #090611;
+      --violet: #17101f;
+      --wine: #32142d;
+      --royal-gold: #d4ad62;
+      --bright-gold: #f1d99a;
+      --rose-gold: #b98267;
+      --pearl: #f5eddf;
+      --ink: #241a21;
+      --shadow: rgba(0, 0, 0, .42);
     }
 
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; overflow-x: hidden; }
     body {
-      background: var(--ivory);
+      background: var(--pearl);
       color: var(--ink);
-      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      font-family: "Lateef", "Aref Ruqaa", Tahoma, Arial, sans-serif;
+      font-size: 20px;
     }
     [hidden] { display: none !important; }
-    button, a, input, select, textarea { font-family: inherit; }
+    button, a, input, select, textarea { font-family: "Cairo", Tahoma, Arial, sans-serif; }
     button, a { -webkit-tap-highlight-color: transparent; }
 
     .opening {
@@ -37,95 +39,140 @@
       display: grid;
       place-items: center;
       min-height: 100svh;
-      padding: 24px;
+      padding: 18px;
       overflow: hidden;
-      color: white;
       background:
-        radial-gradient(circle at 50% 38%, rgba(201,168,106,.24), transparent 22rem),
-        linear-gradient(145deg, #071916, var(--emerald) 58%, #0b2421);
+        radial-gradient(circle at 50% 43%, rgba(212,173,98,.15), transparent 210px),
+        linear-gradient(135deg, #050409 0%, #12091a 55%, #311228 100%);
+      color: var(--pearl);
     }
-    .opening::before, .opening::after {
+    .opening::before,
+    .opening::after {
       content: "";
       position: absolute;
-      width: min(82vw, 520px);
+      width: min(80vw, 520px);
       aspect-ratio: 1;
-      border: 1px solid rgba(234,216,172,.22);
+      border: 1px solid rgba(241,217,154,.26);
       transform: rotate(45deg);
-      pointer-events: none;
     }
     .opening::after {
-      width: min(64vw, 390px);
-      border-color: rgba(201,168,106,.35);
+      width: min(68vw, 430px);
+      transform: rotate(45deg);
+      border-radius: 50%;
+      border-color: rgba(185,130,103,.38);
+      box-shadow: 0 0 60px rgba(212,173,98,.08);
     }
     .opening-card {
       position: relative;
       z-index: 2;
-      width: min(560px, 100%);
+      width: min(540px, 100%);
+      min-height: min(690px, calc(100svh - 36px));
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 28px 20px;
+      border: 1px solid rgba(241,217,154,.58);
       text-align: center;
     }
-    .opening-kicker {
-      margin: 0 0 18px;
-      color: var(--gold-light);
-      font-size: .78rem;
-      letter-spacing: 4px;
+    .opening-card::before,
+    .opening-card::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: var(--royal-gold);
+      border-style: solid;
     }
-    .monogram {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 22px;
+    .opening-card::before {
+      top: 9px;
+      right: 9px;
+      border-width: 1px 1px 0 0;
+    }
+    .opening-card::after {
+      bottom: 9px;
+      left: 9px;
+      border-width: 0 0 1px 1px;
+    }
+    .opening-kicker {
+      margin: 0 0 12px;
+      color: var(--bright-gold);
+      font-family: "Aref Ruqaa", serif;
+      font-size: 1rem;
+    }
+    .royal-seal {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 2px 0 12px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(234,216,172,.72);
+      border: 1px solid var(--royal-gold);
       border-radius: 50%;
-      color: var(--gold-light);
-      font-family: "Playfair Display", serif;
-      font-size: 2.7rem;
-      box-shadow: 0 0 0 9px rgba(201,168,106,.07);
+      color: var(--bright-gold);
+      font-family: "Aref Ruqaa", serif;
+      font-size: 2.2rem;
+      box-shadow: inset 0 0 0 7px rgba(212,173,98,.06), 0 10px 38px var(--shadow);
     }
+    .royal-seal::before,
+    .royal-seal::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(241,217,154,.4);
+      border-radius: 50%;
+    }
+    .royal-seal::before { inset: 7px; }
+    .royal-seal::after { inset: -11px; }
     .opening h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.2rem, 13vw, 5.8rem);
-      line-height: 1.08;
-      font-weight: 500;
+      margin: 5px 0 0;
+      color: var(--pearl);
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(3.7rem, 16vw, 6.3rem);
+      line-height: 1;
+      font-weight: 700;
+      text-shadow: 0 4px 22px rgba(212,173,98,.16);
     }
     .opening h1 span {
-      display: block;
-      margin: 7px 0;
-      color: var(--gold);
-      font-size: .42em;
+      display: inline-block;
+      margin: 0 12px;
+      color: var(--royal-gold);
+      font-size: .38em;
+      vertical-align: middle;
     }
     .opening-lead {
-      margin: 18px auto 28px;
-      color: #dbe3df;
-      font-size: clamp(.92rem, 3.5vw, 1.08rem);
-      line-height: 1.9;
+      margin: 10px 0 18px;
+      color: #dbcdb5;
+      font-family: "Lateef", serif;
+      font-size: 1.25rem;
+      line-height: 1.15;
     }
     .opening-actions {
+      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
     .opening-actions button {
       min-height: 52px;
-      border: 1px solid var(--gold);
-      border-radius: 4px;
+      border: 1px solid var(--royal-gold);
+      border-radius: 2px;
       cursor: pointer;
+      font-size: .78rem;
       font-weight: 700;
     }
     .opening-actions .manual {
       background: transparent;
-      color: white;
+      color: var(--bright-gold);
     }
     .opening-actions .automatic {
-      background: var(--gold);
-      color: var(--emerald);
+      background: linear-gradient(135deg, var(--bright-gold), var(--royal-gold));
+      color: #160d16;
     }
     .auto-status {
-      min-height: 22px;
-      margin-top: 13px;
-      color: var(--gold-light);
-      font-size: .82rem;
+      min-height: 24px;
+      margin-top: 9px;
+      color: var(--bright-gold);
+      font-family: "Cairo", sans-serif;
+      font-size: .72rem;
     }
 
     .music {
@@ -134,13 +181,13 @@
       top: max(12px, env(safe-area-inset-top));
       left: max(12px, env(safe-area-inset-left));
       min-height: 42px;
-      padding: 8px 13px;
-      border: 1px solid rgba(201,168,106,.75);
-      border-radius: 999px;
-      background: rgba(18,49,47,.94);
-      color: white;
+      padding: 7px 12px;
+      border: 1px solid var(--royal-gold);
+      border-radius: 2px;
+      background: rgba(9,6,17,.94);
+      color: var(--bright-gold);
       cursor: pointer;
-      font-size: .78rem;
+      font-size: .7rem;
     }
 
     main { display: none; }
@@ -149,234 +196,273 @@
       position: fixed;
       z-index: 35;
       inset: 0 0 auto 0;
-      height: 3px;
-      background: rgba(201,168,106,.2);
+      height: 4px;
+      background: rgba(212,173,98,.18);
     }
     .progress span {
       display: block;
       width: 11.11%;
       height: 100%;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--rose-gold), var(--royal-gold), var(--bright-gold));
     }
 
     .slide {
+      position: relative;
       display: none;
-      width: min(960px, 100%);
+      width: 100%;
       min-height: 100svh;
       margin: 0 auto;
-      padding: 82px 20px 100px;
+      padding: 78px 20px 102px;
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      overflow: hidden;
       text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212,173,98,.08), transparent 240px),
+        var(--pearl);
     }
+    .slide::before,
+    .slide::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(185,130,103,.16);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .slide::before { top: -105px; right: -105px; }
+    .slide::after { bottom: -105px; left: -105px; }
     .slide.active { display: flex; }
+    .slide > * { position: relative; z-index: 2; }
+
     .kicker {
-      color: #9a7437;
-      font-size: .74rem;
-      font-weight: 700;
-      letter-spacing: 3px;
+      color: #9d7044;
+      font-family: "Aref Ruqaa", serif;
+      font-size: .9rem;
     }
+    .ornament {
+      width: min(220px, 55%);
+      height: 14px;
+      margin: 13px auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--royal-gold);
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--royal-gold));
+    }
+    .ornament::after { transform: scaleX(-1); }
+
     .title {
-      margin: 12px 0 18px;
-      color: var(--emerald);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 8vw, 4.1rem);
-      line-height: 1.25;
-      font-weight: 500;
+      margin: 8px 0 12px;
+      color: #2c1d29;
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(2.7rem, 11vw, 4.8rem);
+      line-height: 1.05;
+      font-weight: 700;
     }
     .body {
       max-width: 650px;
-      margin: 10px auto;
-      color: var(--muted);
-      font-size: clamp(.95rem, 3.5vw, 1.12rem);
-      line-height: 2;
-    }
-    .rule {
-      width: 74px;
-      height: 1px;
-      margin: 20px auto;
-      background: var(--gold);
+      margin: 7px auto;
+      color: #69565a;
+      font-family: "Lateef", serif;
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      line-height: 1.15;
     }
     .couple {
-      margin: 5px 0;
-      color: var(--emerald);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.8rem, 15vw, 7rem);
-      line-height: 1.05;
-      font-weight: 500;
+      margin: 3px 0;
+      color: #281727;
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(4.4rem, 18vw, 7.8rem);
+      line-height: 1;
+      font-weight: 700;
     }
     .couple span {
       display: block;
-      margin: 8px 0;
-      color: var(--gold);
+      height: .3em;
+      margin: 2px 0 11px;
+      color: var(--rose-gold);
       font-size: .28em;
     }
-    .families {
-      color: #596460;
-      font-size: clamp(.82rem, 3vw, 1rem);
-    }
+    .families { color: #765f65; font-family: "Lateef", serif; font-size: 1.15rem; }
 
-    .date-card {
+    .date-frame {
       width: min(620px, 100%);
-      padding: 30px 18px;
-      border: 1px solid rgba(201,168,106,.55);
-      background: var(--emerald);
-      color: white;
-      box-shadow: 0 22px 55px rgba(18,49,47,.13);
+      padding: 8px;
+      border: 1px solid rgba(212,173,98,.72);
     }
-    .date-card .kicker { color: var(--gold-light); }
+    .date-card {
+      padding: 25px 12px;
+      border: 1px solid rgba(212,173,98,.25);
+      background:
+        linear-gradient(rgba(23,16,31,.96), rgba(50,20,45,.96)),
+        var(--night);
+      color: var(--pearl);
+    }
+    .date-card .kicker { color: var(--bright-gold); }
     .date-card .date {
-      margin: 8px 0;
-      color: var(--gold-light);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.7rem, 7vw, 2.8rem);
+      margin: 6px 0;
+      color: var(--bright-gold);
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(2rem, 8vw, 3.2rem);
     }
-    .date-card p { margin: 8px 0 20px; color: #dbe3df; }
+    .date-card p { margin: 4px 0 16px; color: #dcd0bc; font-family: "Lateef", serif; }
 
     .countdown {
       width: min(620px, 100%);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+      gap: 7px;
+      margin-top: 12px;
     }
     .unit {
       min-width: 0;
-      padding: 14px 3px;
-      border: 1px solid #e4dcca;
-      background: var(--white);
+      padding: 12px 2px;
+      border: 1px solid rgba(212,173,98,.38);
+      background: rgba(255,255,255,.78);
     }
     .unit strong {
       display: block;
-      color: var(--emerald);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.45rem, 6vw, 2.1rem);
+      color: #2d1a29;
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(1.45rem, 6vw, 2.2rem);
     }
-    .unit span { color: var(--muted); font-size: .72rem; }
+    .unit span { color: #81696e; font-family: "Cairo", sans-serif; font-size: .68rem; }
 
     .cards {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 20px;
+      gap: 9px;
+      margin-top: 15px;
     }
     .card {
       min-height: 150px;
       display: grid;
       place-content: center;
-      padding: 16px;
-      border: 1px solid #e5dcc8;
-      background: var(--white);
+      padding: 14px 10px;
+      border: 1px solid rgba(212,173,98,.38);
+      background: rgba(255,255,255,.74);
     }
-    .card b { color: var(--emerald); margin-bottom: 7px; }
-    .card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.8; }
+    .card b { color: #351d30; font-family: "Aref Ruqaa", serif; font-size: 1.05rem; }
+    .card p { margin: 5px 0 0; color: #79666a; font-family: "Lateef", serif; line-height: 1.05; }
 
     .gallery {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
+      margin-top: 15px;
     }
     .memory {
       position: relative;
       height: clamp(210px, 34vw, 340px);
       overflow: hidden;
-      border: 5px solid var(--white);
-      background: linear-gradient(145deg, #d9c8a5, #758b84);
-      box-shadow: 0 16px 35px rgba(18,49,47,.12);
+      border: 1px solid var(--royal-gold);
+      outline: 5px solid rgba(255,255,255,.72);
+      background:
+        linear-gradient(155deg, rgba(241,217,154,.12), rgba(50,20,45,.55)),
+        radial-gradient(circle at 50% 35%, #8b6d72, #32142d 68%, #090611);
     }
-    .memory:nth-child(2) { background: linear-gradient(145deg, #b7c2b9, #274c48); }
-    .memory:nth-child(3) { background: linear-gradient(145deg, #eadbb8, #9a8458); }
+    .memory:nth-child(2) {
+      background:
+        linear-gradient(155deg, rgba(241,217,154,.14), rgba(185,130,103,.25)),
+        radial-gradient(circle at 50% 35%, #a7907c, #49253f 68%, #12091a);
+    }
+    .memory:nth-child(3) {
+      background:
+        linear-gradient(155deg, rgba(241,217,154,.16), rgba(185,130,103,.22)),
+        radial-gradient(circle at 50% 35%, #74616c, #2a1b31 68%, #090611);
+    }
     .memory::before {
       content: "";
       position: absolute;
-      inset: 20%;
-      border: 1px solid rgba(255,255,255,.78);
-      border-radius: 50% 50% 8% 8%;
+      inset: 20px;
+      border: 1px solid rgba(241,217,154,.55);
     }
     .memory span {
       position: absolute;
-      right: 14px;
-      bottom: 12px;
-      color: white;
-      font-family: Georgia, serif;
-      font-size: 1.4rem;
+      right: 28px;
+      bottom: 22px;
+      color: var(--bright-gold);
+      font-family: "Aref Ruqaa", serif;
+      font-size: 1.2rem;
     }
 
     .venue {
       width: min(620px, 100%);
-      padding: 28px 18px;
-      border: 1px solid #e2d7be;
-      background: var(--white);
+      padding: 25px 15px;
+      border: 1px solid rgba(212,173,98,.55);
+      outline: 5px solid rgba(212,173,98,.08);
+      background: rgba(255,255,255,.78);
     }
-    .venue-mark {
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 2.2rem;
-    }
-    .venue h3 { margin: 6px 0; color: var(--emerald); font-size: 1.25rem; }
-    .venue p { margin: 8px 0 18px; color: var(--muted); }
+    .venue-mark { color: var(--rose-gold); font-family: serif; font-size: 2.4rem; }
+    .venue h3 { margin: 3px 0; color: #351d30; font-family: "Aref Ruqaa", serif; font-size: 1.5rem; }
+    .venue p { margin: 5px 0 15px; color: #79666a; font-family: "Lateef", serif; font-size: 1.15rem; }
 
     .form {
       width: min(570px, 100%);
-      margin-top: 10px;
-      padding: 20px;
-      border: 1px solid #e5dcc8;
-      background: var(--white);
+      margin-top: 8px;
+      padding: 17px;
+      border: 1px solid rgba(212,173,98,.5);
+      background: rgba(255,255,255,.86);
       text-align: right;
     }
-    label { display: block; font-size: .86rem; font-weight: 700; }
+    label { display: block; color: #4a3540; font-family: "Cairo", sans-serif; font-size: .76rem; font-weight: 700; }
     input, select, textarea {
       width: 100%;
-      margin: 7px 0 12px;
-      padding: 12px;
-      border: 1px solid #ddd4c2;
-      border-radius: 3px;
-      background: white;
+      margin: 5px 0 9px;
+      padding: 11px;
+      border: 1px solid #cfc1a7;
+      border-radius: 2px;
+      background: #fffdfa;
       color: var(--ink);
       font-size: 16px;
     }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 72px; resize: vertical; }
 
     .btn {
-      min-height: 48px;
+      min-height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 4px;
-      padding: 10px 20px;
-      border: 1px solid var(--gold);
-      border-radius: 3px;
-      background: var(--gold);
-      color: var(--emerald);
+      padding: 9px 18px;
+      border: 1px solid var(--royal-gold);
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--bright-gold), var(--royal-gold));
+      color: #24131f;
       cursor: pointer;
       text-decoration: none;
+      font-family: "Cairo", sans-serif;
+      font-size: .78rem;
       font-weight: 700;
     }
     .form .btn { width: 100%; }
 
-    .notes {
-      width: min(570px, 100%);
-      margin-top: 12px;
-      text-align: right;
-    }
+    .notes { width: min(570px, 100%); margin-top: 8px; text-align: right; }
     .note {
-      margin: 8px 0;
-      padding: 12px 14px;
-      border-right: 3px solid var(--gold);
-      background: white;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-right: 3px solid var(--rose-gold);
+      background: rgba(255,255,255,.82);
+      font-family: "Lateef", serif;
+      line-height: 1;
     }
     .note b, .note p { display: block; margin: 2px 0; }
-    .note p { color: var(--muted); }
+    .note p { color: #79666a; }
 
     .contact-actions {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
       margin-top: 12px;
       flex-wrap: wrap;
@@ -384,11 +470,21 @@
     .contact-actions .btn { min-width: 150px; }
 
     .closing {
-      min-height: 100svh;
-      background: var(--emerald);
-      color: var(--gold-light);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.7rem, 7vw, 3rem);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212,173,98,.13), transparent 240px),
+        linear-gradient(135deg, #090611, #32142d);
+      color: var(--pearl);
+    }
+    .closing .kicker { color: var(--bright-gold); }
+    .closing p {
+      margin: 12px 0;
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(2.1rem, 9vw, 4.2rem);
+    }
+    .closing .signature {
+      color: var(--bright-gold);
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(2.6rem, 11vw, 5rem);
     }
 
     .slide-nav {
@@ -400,76 +496,81 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       transform: translateX(50%);
-      padding: 8px;
-      border: 1px solid rgba(201,168,106,.58);
-      background: rgba(255,254,250,.96);
-      box-shadow: 0 10px 35px rgba(18,49,47,.12);
+      padding: 7px;
+      border: 1px solid rgba(212,173,98,.68);
+      background: rgba(250,247,239,.96);
+      box-shadow: 0 12px 35px rgba(35,20,29,.16);
     }
     main.show .slide-nav { display: flex; }
     .slide-nav button {
-      min-width: 92px;
+      min-width: 88px;
       min-height: 42px;
-      border: 1px solid var(--gold);
-      border-radius: 3px;
-      background: var(--emerald);
-      color: white;
+      border: 1px solid var(--royal-gold);
+      border-radius: 2px;
+      background: #24131f;
+      color: var(--bright-gold);
       cursor: pointer;
+      font-size: .72rem;
       font-weight: 700;
     }
     .slide-nav button:disabled { opacity: .38; cursor: default; }
-    .page-count { min-width: 54px; color: var(--emerald); font-size: .78rem; font-weight: 700; }
+    .page-count { min-width: 52px; color: #351d30; font-family: "Cairo", sans-serif; font-size: .72rem; font-weight: 700; }
 
     @media (max-width: 650px) {
-      .opening { padding: 18px; }
+      body { font-size: 18px; }
+      .opening { padding: 10px; }
+      .opening-card { min-height: calc(100svh - 20px); padding: 22px 14px; }
       .opening-actions { grid-template-columns: 1fr; }
-      .monogram { width: 96px; height: 96px; font-size: 2.2rem; }
-      .opening-lead { margin-bottom: 18px; }
-      .slide { padding: 68px 14px 92px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 112px; }
-      .gallery { grid-template-columns: 1fr 1fr; }
-      .memory { height: 190px; }
-      .memory:last-child { grid-column: 1 / -1; height: 210px; }
-      .countdown { gap: 5px; }
-      .unit { padding: 11px 2px; }
-      .unit span { font-size: .68rem; }
-      .form { padding: 15px; }
-      .slide-nav button { min-width: 86px; }
+      .royal-seal { width: 88px; height: 88px; font-size: 1.9rem; }
+      .opening-lead { margin: 8px 0 13px; }
+      .slide { padding: 66px 12px 88px; }
+      .cards { grid-template-columns: 1fr; gap: 7px; }
+      .card { min-height: 94px; }
+      .gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .memory { height: 180px; }
+      .memory:last-child { grid-column: 1 / -1; height: 200px; }
+      .countdown { gap: 4px; }
+      .unit { padding: 9px 1px; }
+      .unit span { font-size: .62rem; }
+      .form { padding: 12px; }
+      .slide-nav button { min-width: 82px; }
     }
 
     @media (max-height: 650px) {
-      .opening-kicker { margin-bottom: 8px; }
-      .monogram { width: 82px; height: 82px; margin-bottom: 12px; }
-      .opening h1 { font-size: 3.1rem; }
-      .opening-lead { margin: 10px auto; }
+      .opening-card { min-height: calc(100svh - 20px); }
+      .opening-kicker { margin-bottom: 5px; }
+      .royal-seal { width: 72px; height: 72px; margin: 0 0 5px; font-size: 1.6rem; }
+      .opening h1 { font-size: 3.2rem; }
+      .opening-lead { margin: 5px 0 8px; }
+      .opening-actions button { min-height: 45px; }
     }
   </style>
 </head>
 <body>
   <section class="opening" id="opening">
     <div class="opening-card">
-      <p class="opening-kicker">دعوة زفاف خاصة</p>
-      <div class="monogram">م &amp; آ</div>
+      <p class="opening-kicker">دعوة زفاف ملكية</p>
+      <div class="royal-seal">م &nbsp; آ</div>
       <h1>محمد <span>&amp;</span> آية</h1>
-      <p class="opening-lead">يسعدنا دعوتكم لمشاركتنا فرحة العمر<br>اختروا طريقة مشاهدة الدعوة</p>
+      <p class="opening-lead">بيننا عقدٌ يحمله القلب<br>اختروا طريقة مشاهدة الدعوة</p>
       <div class="opening-actions">
-        <button class="manual" id="openManual" type="button">فتح يدوي</button>
-        <button class="automatic" id="openAutomatic" type="button">فتح تلقائي</button>
+        <button class="manual" id="openManual" type="button">الفتح اليدوي</button>
+        <button class="automatic" id="openAutomatic" type="button">الفتح التلقائي</button>
       </div>
       <div class="auto-status" id="autoStatus" aria-live="polite"></div>
     </div>
   </section>
 
-  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل الموسيقى ♪</button>
+  <button class="music" id="musicToggle" type="button" aria-pressed="false">الموسيقى ♪</button>
 
   <main id="invitation">
     <div class="progress"><span id="progressBar"></span></div>
 
     <section class="slide active">
       <div class="kicker">بسم الله الرحمن الرحيم</div>
-      <div class="rule"></div>
+      <div class="ornament">◆</div>
       <p class="body">بارك الله لهما وبارك عليهما وجمع بينهما في خير، ونسأل الله أن يديم السعادة والمودة بينهما.</p>
       <div class="couple">محمد <span>&amp;</span> آية</div>
       <p class="body">تتشرف العائلتان بدعوتكم لمشاركتهم فرحة الزفاف</p>
@@ -477,13 +578,16 @@
     </section>
 
     <section class="slide">
-      <div class="kicker">موعد اللقاء</div>
+      <div class="kicker">موعد اللقاء الملكي</div>
       <div class="title">يوم زفافنا</div>
-      <div class="date-card">
-        <div class="kicker">الجمعة</div>
-        <div class="date">25 ديسمبر 2026</div>
-        <p>تناول وجبة الإفطار</p>
-        <a class="btn" id="calendarBtn" href="#">إضافة إلى التقويم +</a>
+      <div class="ornament">◆</div>
+      <div class="date-frame">
+        <div class="date-card">
+          <div class="kicker">الجمعة المباركة</div>
+          <div class="date">25 ديسمبر 2026</div>
+          <p>تناول وجبة الإفطار</p>
+          <a class="btn" id="calendarBtn" href="#">إضافة إلى التقويم +</a>
+        </div>
       </div>
       <div class="countdown" id="countdown">
         <div class="unit"><strong id="days">--</strong><span>يوم</span></div>
@@ -494,31 +598,33 @@
     </section>
 
     <section class="slide">
-      <div class="kicker">تفاصيل الاحتفال</div>
-      <div class="title">برنامج الحفل</div>
+      <div class="kicker">تفاصيل الحفل</div>
+      <div class="title">برنامج الاحتفال</div>
+      <div class="ornament">◆</div>
       <div class="cards">
         <div class="card"><b>استقبال الضيوف</b><p>نرحب بكم ونشارككم فرحتنا</p></div>
         <div class="card"><b>وجبة الإفطار</b><p>لقاء ومحبة على مائدة واحدة</p></div>
-        <div class="card"><b>احتفال الزفاف</b><p>لحظات جميلة وذكريات تدوم</p></div>
+        <div class="card"><b>احتفال الزفاف</b><p>لحظات ملكية وذكريات تدوم</p></div>
       </div>
     </section>
 
     <section class="slide">
-      <div class="kicker">ذكرياتنا</div>
-      <div class="title">لحظات تجمعنا</div>
-      <div class="gallery" aria-label="معرض الذكريات">
-        <div class="memory"><span>01</span></div>
-        <div class="memory"><span>02</span></div>
-        <div class="memory"><span>03</span></div>
+      <div class="kicker">ذكرياتنا الخالدة</div>
+      <div class="title">مقتطفات من القلب</div>
+      <div class="ornament">◆</div>
+      <div class="gallery">
+        <div class="memory"><span>المناسبة الأولى</span></div>
+        <div class="memory"><span>اللقاء الأجمل</span></div>
+        <div class="memory"><span>بداية العمر</span></div>
       </div>
-      <p class="body">مساحات مخصصة لصوركم بعد رفع الصور الخاصة بكما.</p>
     </section>
 
     <section class="slide">
       <div class="kicker">موقع الاستقبال</div>
       <div class="title">بانتظاركم</div>
+      <div class="ornament">◆</div>
       <div class="venue">
-        <div class="venue-mark">⌖</div>
+        <div class="venue-mark">♢</div>
         <h3>كوستي 27</h3>
         <p>بين الكبسولة وصيدلية سما</p>
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=كوستي+27+بين+الكبسولة+وصيدلية+سما">فتح الموقع على الخريطة</a>
@@ -526,10 +632,11 @@
     </section>
 
     <section class="slide">
-      <div class="kicker">نرجو تأكيد الحضور</div>
+      <div class="kicker">نرجو تأكيد حضوركم</div>
       <div class="title">هل تشرفوننا؟</div>
+      <div class="ornament">◆</div>
       <form class="form" id="rsvp">
-        <label for="guestName">الاسم الكامل</label>
+        <label for="guestName">الاسم الكريم</label>
         <input id="guestName" required placeholder="اكتب اسمك">
         <label for="attendance">هل ستتمكن من الحضور؟</label>
         <select id="attendance"><option>نعم، سأحضر</option><option>أعتذر عن الحضور</option></select>
@@ -543,11 +650,12 @@
 
     <section class="slide">
       <div class="kicker">كلمات من القلب</div>
-      <div class="title">دفتر التهاني</div>
+      <div class="title">دفتر التهاني الملكي</div>
+      <div class="ornament">◆</div>
       <form class="form" id="guestbook">
-        <label for="messageName">اسمك</label>
+        <label for="messageName">اسمكم الكريم</label>
         <input id="messageName" required placeholder="اسم الضيف">
-        <label for="messageText">تهنئتك</label>
+        <label for="messageText">تهنئتكم</label>
         <textarea id="messageText" required placeholder="اكتب تهنئتك للعروسين"></textarea>
         <button class="btn" type="submit">إضافة التهنئة</button>
       </form>
@@ -557,6 +665,7 @@
     <section class="slide">
       <div class="kicker">نسعد بتواصلكم</div>
       <div class="title">التواصل</div>
+      <div class="ornament">◆</div>
       <div class="contact-actions">
         <a class="btn" id="whatsapp" href="https://wa.me/249912154845" target="_blank" rel="noopener">محادثة واتساب</a>
         <a class="btn" id="call" href="tel:+249912154845">الاتصال الآن</a>
@@ -564,9 +673,10 @@
     </section>
 
     <section class="slide closing">
-      <div class="kicker" style="color:#ead8ac">نهاية الدعوة</div>
+      <div class="kicker">ختام الدعوة الملكية</div>
+      <div class="ornament">◆</div>
       <p>حضوركم يشرفنا ويزيد أفراحنا</p>
-      <div style="color:#c9a86a">محمد &amp; آية</div>
+      <div class="signature">محمد &amp; آية</div>
     </section>
 
     <nav class="slide-nav" aria-label="التنقل بين صفحات الدعوة">
@@ -657,20 +767,20 @@
       if (musicTimer) {
         clearInterval(musicTimer);
         musicTimer = undefined;
-        button.textContent = "تشغيل الموسيقى ♪";
+        button.textContent = "الموسيقى ♪";
         button.setAttribute("aria-pressed", "false");
         return;
       }
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) {
-        button.textContent = "الموسيقى غير مدعومة";
+        button.textContent = "غير مدعومة";
         return;
       }
       audioContext = audioContext || new AudioContextClass();
       await audioContext.resume();
       playMelody();
       musicTimer = setInterval(playMelody, 2200);
-      button.textContent = "إيقاف الموسيقى ♪";
+      button.textContent = "إيقاف ♪";
       button.setAttribute("aria-pressed", "true");
     });
 
