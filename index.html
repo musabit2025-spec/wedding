@@ -6,7 +6,8 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
 :root{--plum:#20363a;--gold:#c4a46a;--cream:#faf7f0;--ink:#242a2b;--muted:#77736d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Arial,sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}
 .hero{min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#526866,#20363a 58%,#111b20);color:white;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;position:relative;transition:opacity .7s ease,transform .7s ease}
 .hero.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
 .hero:before,.hero:after{content:"";position:absolute;width:min(80vw,650px);aspect-ratio:1;border:1px solid #ddc38c55;border-radius:50%;animation:spin 35s linear infinite}.hero:after{width:min(65vw,500px);animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
@@ -20,10 +21,9 @@
 button,.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d9bd83,#b99559);color:#20292a;padding:12px 24px;border-radius:28px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}
 #openBtn{background:transparent;color:#f8ebd4;position:relative;z-index:2}
 .music-toggle{position:fixed;z-index:20;top:16px;left:16px;background:#172327d9;color:#f7ecd5;border-color:#c4a46a;padding:10px 16px;backdrop-filter:blur(8px)}
-main{display:none}main.show{display:block;animation:appear .8s ease}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+main{display:none}main.show{display:block}
 section.slide{display:none;max-width:960px;min-height:100svh;margin:auto;padding:90px 20px 112px;text-align:center;align-items:center;justify-content:center;flex-direction:column}
-section.slide.active,footer.slide.active{display:flex;animation:slideIn .55s cubic-bezier(.2,.75,.2,1) both}
-@keyframes slideIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+section.slide.active,footer.slide.active{display:flex}
 .label{color:#9a7844;font-size:.78rem;letter-spacing:2px;font-weight:bold}
 h1,h2,.script{font-family:Amiri,serif}.names{font-size:clamp(3.5rem,11vw,6.4rem);line-height:1.3;color:var(--plum);margin:10px}.amp{color:var(--gold)}
 .lead{font:1.4rem/2 Amiri,serif;color:#6e5d67;max-width:650px;margin:20px auto}.line{width:90px;height:1px;background:var(--gold);margin:25px auto}
@@ -73,18 +73,18 @@ main.show .progress-track{display:block}.progress-track span{display:block;width
 <section class="slide"><div class="label">موقع الاستقبال</div><h2 style="font-size:2.3rem;color:var(--plum)">بانتظاركم</h2><div class="map"><div style="font-size:2rem">⌖</div><b>كوستي 27</b><p>بين الكبسولة وصيدلية سما</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=كوستي+27+بين+الكبسولة+وصيدلية+سما">فتح الموقع على Google Maps</a></div></section>
 <section class="slide"><div class="label">نرجو تأكيد الحضور</div><h2 style="font-size:2.3rem;color:var(--plum)">RSVP</h2>
 <form id="rsvp"><label>الاسم الكامل</label><input id="guestName" required placeholder="اكتب اسمك"><label>هل ستتمكن من الحضور؟</label><select id="attendance"><option value="نعم، سأحضر">نعم، سأحضر</option><option value="أعتذر عن الحضور">أعتذر عن الحضور</option></select><label>عدد الحضور</label><input id="guestCount" type="number" min="1" max="20" value="1"><label>ملاحظة (اختياري)</label><textarea id="guestNote" placeholder="رسالة أو ملاحظة"></textarea><button type="submit">إرسال التأكيد عبر واتساب</button></form>
-<p style="color:var(--muted);font-size:.82rem">سيتم إرسال الرد إلى رقم التواصل الذي تحدده العائلة في إعدادات الموقع.</p></section>
+<p style="color:var(--muted);font-size:.82rem">سيتم إرسال الرد إلى واتساب العائلة مع رقم الضيف والتفاصيل.</p></section>
 <section class="slide"><div class="label">كلمات من القلب</div><h2 style="font-size:2.3rem;color:var(--plum)">دفتر التهاني</h2>
 <form id="guestbook"><label>اسمك</label><input id="messageName" required placeholder="اسم الضيف"><label>تهنئتك</label><textarea id="messageText" required placeholder="اكتب تهنئتك للعروسين"></textarea><button type="submit">إضافة التهنئة</button></form><div class="note-list" id="notes"></div>
 <p style="color:var(--muted);font-size:.82rem">الرسائل في هذه النسخة التجريبية تُحفظ على جهاز الزائر فقط؛ يلزم ربط قاعدة بيانات حتى تظهر للجميع.</p></section>
-<section class="slide"><div class="label">نسعد بتواصلكم</div><h2 style="font-size:2.3rem;color:var(--plum)">للتواصل</h2><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" id="whatsapp" href="#">واتساب</a><a class="btn" id="call" href="#">اتصال</a></div></section>
+<section class="slide"><div class="label">نسعد بتواصلكم</div><h2 style="font-size:2.3rem;color:var(--plum)">للتواصل</h2><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" id="whatsapp" href="https://wa.me/249912154845" target="_blank" rel="noopener">واتساب</a><a class="btn" id="call" href="tel:+249912154845">اتصال</a></div></section>
 <footer class="slide">حضوركم يشرفنا ويزيد أفراحنا<br>محمد ♡ آية</footer>
 <nav class="slide-controls" aria-label="التنقل بين صفحات الدعوة"><button id="prevSlide" type="button">السابق</button><span class="page-count" id="pageCount" aria-live="polite"></span><button id="nextSlide" type="button">التالي</button></nav>
 </main>
 <script>
 const WEDDING_DATE = new Date('2026-12-25T18:00:00+03:00');
-const WHATSAPP_NUMBER = ''; // أدخل الرقم بصيغة دولية دون +
-const PHONE_NUMBER = '';    // أدخل رقم الاتصال
+const WHATSAPP_NUMBER = '249912154845';
+const PHONE_NUMBER = '+249912154845';
 const slides = Array.from(document.querySelectorAll('#invitation .slide'));
 let currentSlide = 0;
 function showSlide(index){
@@ -94,7 +94,7 @@ function showSlide(index){
  document.getElementById('progressBar').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
  document.getElementById('prevSlide').disabled = currentSlide === 0;
  document.getElementById('nextSlide').textContent = currentSlide === slides.length - 1 ? 'من البداية' : 'التالي';
- window.scrollTo({top: 0, behavior: 'smooth'});
+ window.scrollTo({top: 0, behavior: 'auto'});
 }
 document.getElementById('openBtn').addEventListener('click',()=>{
  document.getElementById('gate').classList.add('open');
