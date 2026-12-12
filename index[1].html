@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211923"><title>محمد وآية | دعوة زفاف</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+:root{--plum:#302333;--gold:#c7a36b;--cream:#faf6ef;--ink:#28202a;--muted:#786d72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Arial,sans-serif}
+.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#705873,#302333 58%,#17131c);color:white;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;width:min(80vw,650px);aspect-ratio:1;border:1px solid #d5b98755;border-radius:50%;animation:spin 35s linear infinite}.hero:after{width:min(65vw,500px);animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:1;width:min(440px,95vw)}.eyebrow{letter-spacing:3px;color:#e7d0a8;font-size:.8rem}
+.gate{height:370px;max-height:55vh;min-height:290px;display:flex;perspective:1100px;margin:22px auto;filter:drop-shadow(0 25px 25px #0007)}
+.door{width:50%;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#ddc79e,#957451 48%,#493642);border:2px solid #e9d8b7;transition:transform 1.7s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}
+.door:before{content:"";position:absolute;inset:12px;border:1px solid #fff9}.door:after{content:"";position:absolute;inset:28px 18px;border:1px solid #fff6}
+.door:first-child{transform-origin:right center;border-radius:5px 0 0 5px}.door:last-child{transform-origin:left center;border-radius:0 5px 5px 0}
+.door span{font:700 2.5rem Amiri,serif;color:#fff4dc;text-shadow:0 2px 8px #382536}
+.gate.open .door:first-child{transform:rotateY(112deg)}.gate.open .door:last-child{transform:rotateY(-112deg)}
+button,.btn{border:1px solid var(--gold);background:var(--gold);color:#241b20;padding:12px 24px;border-radius:28px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+#openBtn{background:transparent;color:#f8ebd4;position:relative;z-index:2}
+main{display:none}main.show{display:block;animation:appear .8s ease}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+section{max-width:960px;margin:auto;padding:68px 20px;text-align:center}.label{color:#a17d4d;font-size:.78rem;letter-spacing:2px;font-weight:bold}
+h1,h2,.script{font-family:Amiri,serif}.names{font-size:clamp(3.5rem,11vw,6.4rem);line-height:1.3;color:var(--plum);margin:10px}.amp{color:var(--gold)}
+.lead{font:1.4rem/2 Amiri,serif;color:#6e5d67;max-width:650px;margin:20px auto}.line{width:90px;height:1px;background:var(--gold);margin:25px auto}
+.date-panel{background:var(--plum);color:white;border-radius:22px;padding:30px 18px}.date{font:2.4rem Amiri,serif;color:#efd6a8}.date-panel p{color:#e8dce7}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:600px;margin:25px auto}.unit{background:white;border:1px solid #eadfce;border-radius:14px;padding:15px 4px}.unit strong{display:block;font-size:2rem;color:var(--plum)}.unit span{font-size:.78rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}.card{background:white;border:1px solid #eee3d4;border-radius:16px;padding:20px 12px}.card b{display:block;color:var(--plum);margin-bottom:7px}.card p{margin:0;color:var(--muted);font-size:.9rem}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.photo{min-height:210px;border-radius:16px;background:linear-gradient(145deg,#e8dccb,#b49b83 55%,#6b5361);display:grid;place-items:center;color:white;font:1.3rem Amiri}.photo:nth-child(2){background:linear-gradient(145deg,#d9c9b3,#8b7181)}.photo:nth-child(3){background:linear-gradient(145deg,#f0e5d4,#947b69)}
+.map{background:#eee5d9;padding:25px;border-radius:18px}.map p{color:var(--muted)}
+form{max-width:570px;margin:20px auto;text-align:right;background:white;padding:22px;border-radius:18px;border:1px solid #eee3d4}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d9cbb9;border-radius:10px;margin:7px 0 15px;background:#fff;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}label{font-size:.9rem;font-weight:600}form button{width:100%}
+.note-list{max-width:570px;margin:15px auto;text-align:right}.note{background:white;border-radius:12px;padding:14px;margin:9px 0;border-right:3px solid var(--gold)}
+footer{text-align:center;background:#211923;color:#e9d9bd;padding:30px 15px;font:1.3rem Amiri,serif}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:160px}.countdown{gap:6px}.unit strong{font-size:1.55rem}section{padding:52px 17px}}
+</style></head>
+<body>
+<header class="hero" id="welcome"><div class="hero-inner">
+<div class="eyebrow">دعوة زفاف</div><div class="gate" id="gate" aria-label="بوابة الدعوة"><div class="door"><span>م</span></div><div class="door"><span>آ</span></div></div>
+<button id="openBtn">اضغط لفتح الدعوة ✦</button><p style="color:#e8d9c4;font-size:.82rem">يسعدنا أن نشارككم فرحتنا</p>
+</div></header>
+<main id="invitation">
+<section><div class="label">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيم</div>
+<p class="lead">بارك الله لهما وبارك عليهما وجمع بينهما في خير<br>تلاقت الأرواح وانعقد القلب بالقلب، اللهم اجعله عقداً تنعقد به سعادتهما</p>
+<div class="line"></div><div class="label">بكل الحب والسرور</div>
+<h1 class="names">محمد <span class="amp">&amp;</span> آية</h1><p class="lead">تتشرف العائلتان بدعوتكم لمشاركتهم فرحة الزفاف</p>
+<p>آل مصطفى محي الدين <span style="color:var(--gold)">|</span> آل سالم عبد الله عبد الفضيل</p>
+</section>
+<section><div class="date-panel"><div class="label">موعد اللقاء</div><div class="date">الجمعة · 25 ديسمبر 2026</div><p>تناول وجبة الإفطار</p><a class="btn" id="calendarBtn" href="#">＋ إضافة إلى التقويم</a></div>
+<div class="countdown" id="countdown"><div class="unit"><strong id="days">--</strong><span>يوم</span></div><div class="unit"><strong id="hours">--</strong><span>ساعة</span></div><div class="unit"><strong id="minutes">--</strong><span>دقيقة</span></div><div class="unit"><strong id="seconds">--</strong><span>ثانية</span></div></div></section>
+<section><div class="label">تفاصيل الاحتفال</div><h2 style="font-size:2.3rem;color:var(--plum)">برنامج الحفل</h2><div class="cards">
+<div class="card"><b>استقبال الضيوف</b><p>نرحب بكم ونشارككم فرحتنا</p></div>
+<div class="card"><b>وجبة الإفطار</b><p>لقاء ومحبة على مائدة واحدة</p></div>
+<div class="card"><b>الاحتفال بالزفاف</b><p>لحظات جميلة وذكريات لا تُنسى</p></div></div><p style="color:var(--muted);font-size:.82rem">يمكن تعديل فقرات البرنامج ومواعيدها عند تزويدنا بالتفاصيل.</p></section>
+<section><div class="label">ذكرياتنا</div><h2 style="font-size:2.3rem;color:var(--plum)">معرض الصور</h2><div class="gallery">
+<div class="photo">صورة 1</div><div class="photo">صورة 2</div><div class="photo">صورة 3</div></div><p style="color:var(--muted);font-size:.82rem">هذه مساحات مؤقتة للصور؛ استبدلها بصور العروسين قبل النشر.</p></section>
+<section><div class="label">موقع الاستقبال</div><h2 style="font-size:2.3rem;color:var(--plum)">بانتظاركم</h2><div class="map"><div style="font-size:2rem">⌖</div><b>كوستي 27</b><p>بين الكبسولة وصيدلية سما</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=كوستي+27+بين+الكبسولة+وصيدلية+سما">فتح الموقع على Google Maps</a></div></section>
+<section><div class="label">نرجو تأكيد الحضور</div><h2 style="font-size:2.3rem;color:var(--plum)">RSVP</h2>
+<form id="rsvp"><label>الاسم الكامل</label><input id="guestName" required placeholder="اكتب اسمك"><label>هل ستتمكن من الحضور؟</label><select id="attendance"><option value="نعم، سأحضر">نعم، سأحضر</option><option value="أعتذر عن الحضور">أعتذر عن الحضور</option></select><label>عدد الحضور</label><input id="guestCount" type="number" min="1" max="20" value="1"><label>ملاحظة (اختياري)</label><textarea id="guestNote" placeholder="رسالة أو ملاحظة"></textarea><button type="submit">إرسال التأكيد عبر واتساب</button></form>
+<p style="color:var(--muted);font-size:.82rem">سيتم إرسال الرد إلى رقم التواصل الذي تحدده العائلة في إعدادات الموقع.</p></section>
+<section><div class="label">كلمات من القلب</div><h2 style="font-size:2.3rem;color:var(--plum)">دفتر التهاني</h2>
+<form id="guestbook"><label>اسمك</label><input id="messageName" required placeholder="اسم الضيف"><label>تهنئتك</label><textarea id="messageText" required placeholder="اكتب تهنئتك للعروسين"></textarea><button type="submit">إضافة التهنئة</button></form><div class="note-list" id="notes"></div>
+<p style="color:var(--muted);font-size:.82rem">الرسائل في هذه النسخة التجريبية تُحفظ على جهاز الزائر فقط؛ يلزم ربط قاعدة بيانات حتى تظهر للجميع.</p></section>
+<section><div class="label">نسعد بتواصلكم</div><h2 style="font-size:2.3rem;color:var(--plum)">للتواصل</h2><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" id="whatsapp" href="#">واتساب</a><a class="btn" id="call" href="#">اتصال</a></div></section>
+<footer>حضوركم يشرفنا ويزيد أفراحنا<br>محمد ♡ آية</footer>
+</main>
+<script>
+const WEDDING_DATE = new Date('2026-12-25T18:00:00+03:00');
+const WHATSAPP_NUMBER = ''; // أدخل الرقم بصيغة دولية دون +
+const PHONE_NUMBER = '';    // أدخل رقم الاتصال
+document.getElementById('openBtn').addEventListener('click',()=>{
+ document.getElementById('gate').classList.add('open');
+ setTimeout(()=>{document.getElementById('invitation').classList.add('show');document.getElementById('invitation').scrollIntoView({behavior:'smooth'});},950);
+});
+function tick(){let d=WEDDING_DATE-Date.now();if(d<0){document.getElementById('countdown').innerHTML='ألف مبروك للعروسين';return}
+ const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}tick();setInterval(tick,1000);
+const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:20261225\nDTEND;VALUE=DATE:20261226\nSUMMARY:زفاف محمد وآية\nLOCATION:كوستي 27 بين الكبسولة وصيدلية سما\nDESCRIPTION:دعوة زفاف محمد وآية\nEND:VEVENT\nEND:VCALENDAR`;
+document.getElementById('calendarBtn').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+document.getElementById('calendarBtn').download='mohamed-ayah-wedding.ics';
+document.getElementById('whatsapp').href=WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}`:'#';
+document.getElementById('call').href=PHONE_NUMBER?`tel:${PHONE_NUMBER}`:'#';
+document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();if(!WHATSAPP_NUMBER){alert('أضف رقم واتساب العائلة في إعدادات الموقع أولاً.');return}
+ const msg=`تأكيد حضور دعوة محمد وآية%0Aالاسم: ${encodeURIComponent(guestName.value)}%0Aالرد: ${encodeURIComponent(attendance.value)}%0Aعدد الحضور: ${guestCount.value}%0Aملاحظة: ${encodeURIComponent(guestNote.value)}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,'_blank');});
+document.getElementById('guestbook').addEventListener('submit',e=>{e.preventDefault();const n=messageName.value.trim(),m=messageText.value.trim();if(!n||!m)return;
+ const item=document.createElement('div');item.className='note';const b=document.createElement('b');b.textContent=n;const p=document.createElement('p');p.textContent=m;item.append(b,p);document.getElementById('notes').prepend(item);messageName.value='';messageText.value='';});
+</script></body></html>
