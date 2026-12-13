@@ -612,7 +612,10 @@
     </div>
   </section>
 
-  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل موسيقى هادئة ورومانسية ♪</button>
+  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل الموسيقى الهادئة والرومانسية ♪</button>
+  <audio id="romanticMusic" preload="none" loop>
+    <source src="assets/romantic-wedding-music.wav" type="audio/wav">
+  </audio>
 
   <main id="invitation">
     <div class="progress"><span id="progressBar"></span></div>
@@ -783,7 +786,6 @@
       invitation.classList.add("show");
       document.getElementById("autoplayToggle").hidden = false;
       showSlide(0);
-      startCalmMusic();
       if (automatic) startAutoplay();
     }
 
@@ -823,68 +825,30 @@
       }
     });
 
-    let calmAudioContext;
-    let calmMusicTimer;
-    let calmNoteIndex = 0;
-    const calmMelody = [261.63, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66];
+    const romanticMusic = document.getElementById("romanticMusic");
+    const musicToggle = document.getElementById("musicToggle");
 
-    function playCalmTone(frequency, start, duration, volume) {
-      const oscillator = calmAudioContext.createOscillator();
-      const gain = calmAudioContext.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(volume, start + 0.6);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-      oscillator.connect(gain);
-      gain.connect(calmAudioContext.destination);
-      oscillator.start(start);
-      oscillator.stop(start + duration);
+    async function startRomanticMusic() {
+      try {
+        await romanticMusic.play();
+        musicToggle.textContent = "إيقاف الموسيقى الهادئة والرومانسية ♪";
+        musicToggle.setAttribute("aria-pressed", "true");
+      } catch (_) {}
     }
 
-    function playCalmPhrase() {
-      const now = calmAudioContext.currentTime;
-      const note = calmMelody[calmNoteIndex % calmMelody.length];
-      playCalmTone(note, now, 3.8, 0.025);
-      if (calmNoteIndex % 2 === 0) {
-        playCalmTone(note / 2, now, 4.8, 0.012);
+    musicToggle.addEventListener("click", async () => {
+      if (!romanticMusic.paused) {
+        romanticMusic.pause();
+        musicToggle.textContent = "تشغيل الموسيقى الهادئة والرومانسية ♪";
+        musicToggle.setAttribute("aria-pressed", "false");
+      } else {
+        await startRomanticMusic();
       }
-      calmNoteIndex += 1;
-    }
-
-    async function startCalmMusic() {
-      const button = document.getElementById("musicToggle");
-      if (calmMusicTimer) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        button.textContent = "الموسيقى غير مدعومة";
-        return;
-      }
-      calmAudioContext = calmAudioContext || new AudioContextClass();
-      await calmAudioContext.resume();
-      playCalmPhrase();
-      calmMusicTimer = setInterval(playCalmPhrase, 2600);
-      button.textContent = "إيقاف الموسيقى الهادئة والرومانسية ♪";
-      button.setAttribute("aria-pressed", "true");
-    }
-
-    document.getElementById("musicToggle").addEventListener("click", async () => {
-      const button = document.getElementById("musicToggle");
-      if (calmMusicTimer) {
-        clearInterval(calmMusicTimer);
-        calmMusicTimer = undefined;
-        button.textContent = "تشغيل موسيقى هادئة ورومانسية ♪";
-        button.setAttribute("aria-pressed", "false");
-        return;
-      }
-      await startCalmMusic();
     });
 
-    window.addEventListener("load", () => {
-      startCalmMusic();
-    }, { once: true });
-    document.addEventListener("pointerdown", () => {
-      if (!calmMusicTimer) startCalmMusic();
+    document.getElementById("openManual").addEventListener("click", startRomanticMusic);
+    document.getElementById("openAutomatic").addEventListener("pointerdown", () => {
+      document.getElementById("openAutomatic").addEventListener("click", startRomanticMusic, { once: true });
     }, { once: true });
 
     function tick() {
