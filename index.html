@@ -664,7 +664,7 @@
       <div class="ornament">◆</div>
       <div class="gallery">
         <div class="memory"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="لحظة زفاف حقيقية تعبر عن بداية الحلم" loading="lazy"><span>بداية الحلم</span></div>
-        <div class="memory"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc8?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="احتفال زفاف داخلي في جو عائلي، مع تركيز على الديكور والضيوف من دون ظهور الوجوه" loading="lazy"><span>فرحة الأهل</span></div>
+        <div class="memory"><img src="https://images.unsplash.com/photo-1519225421980-888cb4d3ad1e?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="احتفال خطوبة سوداني داخلي وتجهيزات مأدبة، مع قص وتغميق لتقليل ظهور الملامح" loading="lazy"><span>فرحة الأهل</span></div>
         <div class="memory"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="عروسين في صورة زفاف حقيقية من الخلف" loading="lazy"><span>بداية العمر</span></div>
       </div>
     </section>
@@ -783,6 +783,7 @@
       invitation.classList.add("show");
       document.getElementById("autoplayToggle").hidden = false;
       showSlide(0);
+      startCalmMusic();
       if (automatic) startAutoplay();
     }
 
@@ -851,15 +852,9 @@
       calmNoteIndex += 1;
     }
 
-    document.getElementById("musicToggle").addEventListener("click", async () => {
+    async function startCalmMusic() {
       const button = document.getElementById("musicToggle");
-      if (calmMusicTimer) {
-        clearInterval(calmMusicTimer);
-        calmMusicTimer = undefined;
-        button.textContent = "تشغيل موسيقى هادئة ♪";
-        button.setAttribute("aria-pressed", "false");
-        return;
-      }
+      if (calmMusicTimer) return;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) {
         button.textContent = "الموسيقى غير مدعومة";
@@ -871,7 +866,26 @@
       calmMusicTimer = setInterval(playCalmPhrase, 2600);
       button.textContent = "إيقاف الموسيقى الهادئة ♪";
       button.setAttribute("aria-pressed", "true");
+    }
+
+    document.getElementById("musicToggle").addEventListener("click", async () => {
+      const button = document.getElementById("musicToggle");
+      if (calmMusicTimer) {
+        clearInterval(calmMusicTimer);
+        calmMusicTimer = undefined;
+        button.textContent = "تشغيل موسيقى هادئة ♪";
+        button.setAttribute("aria-pressed", "false");
+        return;
+      }
+      await startCalmMusic();
     });
+
+    window.addEventListener("load", () => {
+      startCalmMusic();
+    }, { once: true });
+    document.addEventListener("pointerdown", () => {
+      if (!calmMusicTimer) startCalmMusic();
+    }, { once: true });
 
     function tick() {
       const difference = WEDDING_DATE - Date.now();
