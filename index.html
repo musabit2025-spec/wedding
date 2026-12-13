@@ -406,7 +406,7 @@
       filter: sepia(.16) saturate(.82) contrast(.96) brightness(.82);
     }
     .memory:nth-child(1) img { object-position: 50% 48%; }
-    .memory:nth-child(2) img { object-position: 50% 58%; }
+    .memory:nth-child(2) img { object-position: 50% 50%; }
     .memory:nth-child(3) img { object-position: 50% 44%; }
     .memory::after {
       content: "";
@@ -612,7 +612,7 @@
     </div>
   </section>
 
-  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل موسيقى هادئة ♪</button>
+  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل موسيقى هادئة ورومانسية ♪</button>
 
   <main id="invitation">
     <div class="progress"><span id="progressBar"></span></div>
@@ -664,7 +664,7 @@
       <div class="ornament">◆</div>
       <div class="gallery">
         <div class="memory"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="لحظة زفاف حقيقية تعبر عن بداية الحلم" loading="lazy"><span>بداية الحلم</span></div>
-        <div class="memory"><img src="https://images.unsplash.com/photo-1519225421980-888cb4d3ad1e?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="احتفال خطوبة سوداني داخلي وتجهيزات مأدبة، مع قص وتغميق لتقليل ظهور الملامح" loading="lazy"><span>فرحة الأهل</span></div>
+        <div class="memory"><img src="assets/family-engagement.jpeg" alt="احتفال خطوبة سوداني داخل منزل العائلة" loading="lazy"><span>فرحة الأهل</span></div>
         <div class="memory"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=900&amp;q=88" alt="عروسين في صورة زفاف حقيقية من الخلف" loading="lazy"><span>بداية العمر</span></div>
       </div>
     </section>
@@ -826,7 +826,7 @@
     let calmAudioContext;
     let calmMusicTimer;
     let calmNoteIndex = 0;
-    const calmMelody = [261.63, 329.63, 392.00, 349.23, 293.66, 329.63, 246.94, 293.66];
+    const calmMelody = [261.63, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66];
 
     function playCalmTone(frequency, start, duration, volume) {
       const oscillator = calmAudioContext.createOscillator();
@@ -864,7 +864,7 @@
       await calmAudioContext.resume();
       playCalmPhrase();
       calmMusicTimer = setInterval(playCalmPhrase, 2600);
-      button.textContent = "إيقاف الموسيقى الهادئة ♪";
+      button.textContent = "إيقاف الموسيقى الهادئة والرومانسية ♪";
       button.setAttribute("aria-pressed", "true");
     }
 
@@ -873,7 +873,7 @@
       if (calmMusicTimer) {
         clearInterval(calmMusicTimer);
         calmMusicTimer = undefined;
-        button.textContent = "تشغيل موسيقى هادئة ♪";
+        button.textContent = "تشغيل موسيقى هادئة ورومانسية ♪";
         button.setAttribute("aria-pressed", "false");
         return;
       }
