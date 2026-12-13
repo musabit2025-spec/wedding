@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090611">
-  <title>محمد وآية | دعوة زفاف ملكية</title>
+  <title>محمد وآية | دعوة زفاف</title>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap");
 
@@ -15,7 +15,7 @@
       --royal-gold: #d4ad62;
       --bright-gold: #f1d99a;
       --rose-gold: #b98267;
-      --pearl: #f5eddf;
+      --pearl: #f1d99a;
       --ink: #241a21;
       --shadow: rgba(0, 0, 0, .42);
     }
@@ -23,8 +23,8 @@
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; overflow-x: hidden; }
     body {
-      background: var(--pearl);
-      color: var(--ink);
+      background: var(--night);
+      color: var(--bright-gold);
       font-family: "Lateef", "Aref Ruqaa", Tahoma, Arial, sans-serif;
       font-size: 20px;
     }
@@ -44,7 +44,7 @@
       background:
         radial-gradient(circle at 50% 43%, rgba(212,173,98,.15), transparent 210px),
         linear-gradient(135deg, #050409 0%, #12091a 55%, #311228 100%);
-      color: var(--pearl);
+      color: var(--bright-gold);
     }
     .opening::before,
     .opening::after {
@@ -99,32 +99,59 @@
       font-family: "Aref Ruqaa", serif;
       font-size: 1rem;
     }
-    .royal-seal {
+    .book {
       position: relative;
-      width: 104px;
-      height: 104px;
-      margin: 2px 0 12px;
+      width: min(390px, 100%);
+      height: clamp(150px, 42vw, 220px);
       display: grid;
-      place-items: center;
+      grid-template-columns: 1fr 1fr;
+      margin: 8px 0 12px;
+      perspective: 1000px;
+      filter: drop-shadow(0 15px 20px var(--shadow));
+    }
+    .book-page {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 7px;
       border: 1px solid var(--royal-gold);
-      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(212,173,98,.16), transparent 44%),
+        linear-gradient(160deg, #26162a, #100b17);
       color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
-      font-size: 2.2rem;
-      box-shadow: inset 0 0 0 7px rgba(212,173,98,.06), 0 10px 38px var(--shadow);
+      font-size: clamp(1.7rem, 8vw, 2.6rem);
     }
-    .royal-seal::before,
-    .royal-seal::after {
+    .book-page small {
+      color: var(--royal-gold);
+      font-family: "Cairo", sans-serif;
+      font-size: .55rem;
+    }
+    .book-page:first-child { border-left: 0; }
+    .book-page:last-child { border-right: 0; }
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 50%;
+      width: 10px;
+      transform: translateX(50%);
+      background: linear-gradient(90deg, #513420, var(--bright-gold), #513420);
+      box-shadow: 0 0 14px rgba(241,217,154,.18);
+    }
+    .book-page::after {
       content: "";
       position: absolute;
-      border: 1px solid rgba(241,217,154,.4);
-      border-radius: 50%;
+      width: 36%;
+      height: 68%;
+      border: 1px solid rgba(241,217,154,.22);
+      pointer-events: none;
     }
-    .royal-seal::before { inset: 7px; }
-    .royal-seal::after { inset: -11px; }
     .opening h1 {
       margin: 5px 0 0;
-      color: var(--pearl);
+      color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
       font-size: clamp(3.7rem, 16vw, 6.3rem);
       line-height: 1;
@@ -140,7 +167,7 @@
     }
     .opening-lead {
       margin: 10px 0 18px;
-      color: #dbcdb5;
+      color: var(--bright-gold);
       font-family: "Lateef", serif;
       font-size: 1.25rem;
       line-height: 1.15;
@@ -188,6 +215,7 @@
       color: var(--bright-gold);
       cursor: pointer;
       font-size: .7rem;
+      text-decoration: none;
     }
 
     main { display: none; }
@@ -219,8 +247,9 @@
       overflow: hidden;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 45%, rgba(212,173,98,.08), transparent 240px),
-        var(--pearl);
+        radial-gradient(circle at 50% 45%, rgba(212,173,98,.1), transparent 240px),
+        linear-gradient(145deg, #090611, #17101f 58%, #24101f);
+      color: var(--bright-gold);
     }
     .slide::before,
     .slide::after {
@@ -228,7 +257,7 @@
       position: absolute;
       width: 170px;
       height: 170px;
-      border: 1px solid rgba(185,130,103,.16);
+      border: 1px solid rgba(212,173,98,.2);
       transform: rotate(45deg);
       pointer-events: none;
     }
@@ -238,7 +267,7 @@
     .slide > * { position: relative; z-index: 2; }
 
     .kicker {
-      color: #9d7044;
+      color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
       font-size: .9rem;
     }
@@ -262,7 +291,7 @@
 
     .title {
       margin: 8px 0 12px;
-      color: #2c1d29;
+      color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
       font-size: clamp(2.7rem, 11vw, 4.8rem);
       line-height: 1.05;
@@ -271,14 +300,14 @@
     .body {
       max-width: 650px;
       margin: 7px auto;
-      color: #69565a;
+      color: #e6c982;
       font-family: "Lateef", serif;
       font-size: clamp(1.25rem, 5vw, 1.65rem);
       line-height: 1.15;
     }
     .couple {
       margin: 3px 0;
-      color: #281727;
+      color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
       font-size: clamp(4.4rem, 18vw, 7.8rem);
       line-height: 1;
@@ -288,10 +317,10 @@
       display: block;
       height: .3em;
       margin: 2px 0 11px;
-      color: var(--rose-gold);
+      color: var(--royal-gold);
       font-size: .28em;
     }
-    .families { color: #765f65; font-family: "Lateef", serif; font-size: 1.15rem; }
+    .families { color: var(--bright-gold); font-family: "Lateef", serif; font-size: 1.15rem; }
 
     .date-frame {
       width: min(620px, 100%);
@@ -313,7 +342,7 @@
       font-family: "Aref Ruqaa", serif;
       font-size: clamp(2rem, 8vw, 3.2rem);
     }
-    .date-card p { margin: 4px 0 16px; color: #dcd0bc; font-family: "Lateef", serif; }
+    .date-card p { margin: 4px 0 16px; color: var(--bright-gold); font-family: "Lateef", serif; }
 
     .countdown {
       width: min(620px, 100%);
@@ -325,16 +354,16 @@
     .unit {
       min-width: 0;
       padding: 12px 2px;
-      border: 1px solid rgba(212,173,98,.38);
-      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(212,173,98,.48);
+      background: linear-gradient(145deg, #211827, #110d18);
     }
     .unit strong {
       display: block;
-      color: #2d1a29;
+      color: var(--bright-gold);
       font-family: "Aref Ruqaa", serif;
       font-size: clamp(1.45rem, 6vw, 2.2rem);
     }
-    .unit span { color: #81696e; font-family: "Cairo", sans-serif; font-size: .68rem; }
+    .unit span { color: #e6c982; font-family: "Cairo", sans-serif; font-size: .68rem; }
 
     .cards {
       width: 100%;
@@ -348,11 +377,11 @@
       display: grid;
       place-content: center;
       padding: 14px 10px;
-      border: 1px solid rgba(212,173,98,.38);
-      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(212,173,98,.5);
+      background: linear-gradient(145deg, #211827, #110d18);
     }
-    .card b { color: #351d30; font-family: "Aref Ruqaa", serif; font-size: 1.05rem; }
-    .card p { margin: 5px 0 0; color: #79666a; font-family: "Lateef", serif; line-height: 1.05; }
+    .card b { color: var(--bright-gold); font-family: "Aref Ruqaa", serif; font-size: 1.05rem; }
+    .card p { margin: 5px 0 0; color: #e6c982; font-family: "Lateef", serif; line-height: 1.05; }
 
     .gallery {
       width: 100%;
@@ -367,25 +396,13 @@
       overflow: hidden;
       border: 1px solid var(--royal-gold);
       outline: 5px solid rgba(255,255,255,.72);
-      background:
-        linear-gradient(155deg, rgba(241,217,154,.12), rgba(50,20,45,.55)),
-        radial-gradient(circle at 50% 35%, #8b6d72, #32142d 68%, #090611);
+      background: #17101f;
     }
-    .memory:nth-child(2) {
-      background:
-        linear-gradient(155deg, rgba(241,217,154,.14), rgba(185,130,103,.25)),
-        radial-gradient(circle at 50% 35%, #a7907c, #49253f 68%, #12091a);
-    }
-    .memory:nth-child(3) {
-      background:
-        linear-gradient(155deg, rgba(241,217,154,.16), rgba(185,130,103,.22)),
-        radial-gradient(circle at 50% 35%, #74616c, #2a1b31 68%, #090611);
-    }
-    .memory::before {
-      content: "";
-      position: absolute;
-      inset: 20px;
-      border: 1px solid rgba(241,217,154,.55);
+    .memory img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .memory span {
       position: absolute;
@@ -399,31 +416,31 @@
     .venue {
       width: min(620px, 100%);
       padding: 25px 15px;
-      border: 1px solid rgba(212,173,98,.55);
+      border: 1px solid rgba(212,173,98,.6);
       outline: 5px solid rgba(212,173,98,.08);
-      background: rgba(255,255,255,.78);
+      background: linear-gradient(145deg, #211827, #110d18);
     }
-    .venue-mark { color: var(--rose-gold); font-family: serif; font-size: 2.4rem; }
-    .venue h3 { margin: 3px 0; color: #351d30; font-family: "Aref Ruqaa", serif; font-size: 1.5rem; }
-    .venue p { margin: 5px 0 15px; color: #79666a; font-family: "Lateef", serif; font-size: 1.15rem; }
+    .venue-mark { color: var(--royal-gold); font-family: serif; font-size: 2.4rem; }
+    .venue h3 { margin: 3px 0; color: var(--bright-gold); font-family: "Aref Ruqaa", serif; font-size: 1.5rem; }
+    .venue p { margin: 5px 0 15px; color: #e6c982; font-family: "Lateef", serif; font-size: 1.15rem; }
 
     .form {
       width: min(570px, 100%);
       margin-top: 8px;
       padding: 17px;
       border: 1px solid rgba(212,173,98,.5);
-      background: rgba(255,255,255,.86);
+      background: linear-gradient(145deg, #211827, #110d18);
       text-align: right;
     }
-    label { display: block; color: #4a3540; font-family: "Cairo", sans-serif; font-size: .76rem; font-weight: 700; }
+    label { display: block; color: var(--bright-gold); font-family: "Cairo", sans-serif; font-size: .76rem; font-weight: 700; }
     input, select, textarea {
       width: 100%;
       margin: 5px 0 9px;
       padding: 11px;
-      border: 1px solid #cfc1a7;
+      border: 1px solid #8e744b;
       border-radius: 2px;
-      background: #fffdfa;
-      color: var(--ink);
+      background: #100c17;
+      color: var(--bright-gold);
       font-size: 16px;
     }
     textarea { min-height: 72px; resize: vertical; }
@@ -437,8 +454,8 @@
       padding: 9px 18px;
       border: 1px solid var(--royal-gold);
       border-radius: 2px;
-      background: linear-gradient(135deg, var(--bright-gold), var(--royal-gold));
-      color: #24131f;
+      background: #180f1d;
+      color: var(--bright-gold);
       cursor: pointer;
       text-decoration: none;
       font-family: "Cairo", sans-serif;
@@ -452,12 +469,12 @@
       margin: 6px 0;
       padding: 8px 12px;
       border-right: 3px solid var(--rose-gold);
-      background: rgba(255,255,255,.82);
+      background: #18111d;
       font-family: "Lateef", serif;
       line-height: 1;
     }
     .note b, .note p { display: block; margin: 2px 0; }
-    .note p { color: #79666a; }
+    .note p { color: #e6c982; }
 
     .contact-actions {
       display: flex;
@@ -473,7 +490,7 @@
       background:
         radial-gradient(circle at 50% 45%, rgba(212,173,98,.13), transparent 240px),
         linear-gradient(135deg, #090611, #32142d);
-      color: var(--pearl);
+      color: var(--bright-gold);
     }
     .closing .kicker { color: var(--bright-gold); }
     .closing p {
@@ -500,7 +517,7 @@
       transform: translateX(50%);
       padding: 7px;
       border: 1px solid rgba(212,173,98,.68);
-      background: rgba(250,247,239,.96);
+      background: rgba(14,10,19,.97);
       box-shadow: 0 12px 35px rgba(35,20,29,.16);
     }
     main.show .slide-nav { display: flex; }
@@ -516,14 +533,32 @@
       font-weight: 700;
     }
     .slide-nav button:disabled { opacity: .38; cursor: default; }
-    .page-count { min-width: 52px; color: #351d30; font-family: "Cairo", sans-serif; font-size: .72rem; font-weight: 700; }
+    .page-count { min-width: 52px; color: var(--bright-gold); font-family: "Cairo", sans-serif; font-size: .72rem; font-weight: 700; }
+
+    .autoplay-toggle {
+      position: fixed;
+      z-index: 40;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      min-height: 42px;
+      padding: 7px 12px;
+      border: 1px solid var(--royal-gold);
+      border-radius: 2px;
+      background: rgba(9,6,17,.94);
+      color: var(--bright-gold);
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: .7rem;
+    }
+
+    input::placeholder, textarea::placeholder { color: #cbb47b; opacity: .8; }
 
     @media (max-width: 650px) {
       body { font-size: 18px; }
       .opening { padding: 10px; }
       .opening-card { min-height: calc(100svh - 20px); padding: 22px 14px; }
       .opening-actions { grid-template-columns: 1fr; }
-      .royal-seal { width: 88px; height: 88px; font-size: 1.9rem; }
+      .book { height: 160px; }
       .opening-lead { margin: 8px 0 13px; }
       .slide { padding: 66px 12px 88px; }
       .cards { grid-template-columns: 1fr; gap: 7px; }
@@ -541,7 +576,7 @@
     @media (max-height: 650px) {
       .opening-card { min-height: calc(100svh - 20px); }
       .opening-kicker { margin-bottom: 5px; }
-      .royal-seal { width: 72px; height: 72px; margin: 0 0 5px; font-size: 1.6rem; }
+      .book { height: 118px; margin: 3px 0 5px; }
       .opening h1 { font-size: 3.2rem; }
       .opening-lead { margin: 5px 0 8px; }
       .opening-actions button { min-height: 45px; }
@@ -551,10 +586,13 @@
 <body>
   <section class="opening" id="opening">
     <div class="opening-card">
-      <p class="opening-kicker">دعوة زفاف ملكية</p>
-      <div class="royal-seal">م &nbsp; آ</div>
-      <h1>محمد <span>&amp;</span> آية</h1>
-      <p class="opening-lead">بيننا عقدٌ يحمله القلب<br>اختروا طريقة مشاهدة الدعوة</p>
+      <p class="opening-kicker">دعوة زفاف</p>
+      <div class="book" aria-label="كتاب الدعوة، الصفحة الأولى محمد والصفحة الأخيرة آية">
+        <div class="book-page"><small>الصفحة الأولى</small>محمد</div>
+        <div class="book-page"><small>الصفحة الأخيرة</small>آية</div>
+        <span class="book-spine" aria-hidden="true"></span>
+      </div>
+      <p class="opening-lead">اختروا طريقة مشاهدة الدعوة</p>
       <div class="opening-actions">
         <button class="manual" id="openManual" type="button">الفتح اليدوي</button>
         <button class="automatic" id="openAutomatic" type="button">الفتح التلقائي</button>
@@ -563,10 +601,11 @@
     </div>
   </section>
 
-  <button class="music" id="musicToggle" type="button" aria-pressed="false">الموسيقى ♪</button>
+  <a class="music" id="musicLink" href="https://www.youtube.com/results?search_query=%D9%85%D8%A8%D8%B1%D9%88%D9%83+%D9%88%D8%AF+%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D9%84+%D9%87%D8%AF%D9%89+%D8%B9%D8%B1%D8%A8%D9%8A" target="_blank" rel="noopener">استمع للأغنية ♪</a>
 
   <main id="invitation">
     <div class="progress"><span id="progressBar"></span></div>
+    <button class="autoplay-toggle" id="autoplayToggle" type="button" hidden>تشغيل تلقائي</button>
 
     <section class="slide active">
       <div class="kicker">بسم الله الرحمن الرحيم</div>
@@ -613,9 +652,9 @@
       <div class="title">مقتطفات من القلب</div>
       <div class="ornament">◆</div>
       <div class="gallery">
-        <div class="memory"><span>المناسبة الأولى</span></div>
-        <div class="memory"><span>اللقاء الأجمل</span></div>
-        <div class="memory"><span>بداية العمر</span></div>
+        <div class="memory"><img src="assets/workplace.svg" alt="مكان عمل هادئ خالٍ من الأشخاص، بتصميم ذهبي"><span>بداية الحلم</span></div>
+        <div class="memory"><img src="assets/sudanese-gathering.svg" alt="ضيوف سودانيون في مجلس زفاف، مرسومون من الخلف بلا ملامح للوجوه"><span>فرحة الأهل</span></div>
+        <div class="memory"><img src="assets/bride-groom.svg" alt="رسم ظلي للعروسين دون إظهار ملامح الوجه"><span>بداية العمر</span></div>
       </div>
     </section>
 
@@ -695,6 +734,8 @@
     const slides = Array.from(document.querySelectorAll("#invitation .slide"));
     let currentSlide = 0;
     let autoTimer;
+    let slideTimer;
+    let autoplayActive = false;
     let autoSeconds = 4;
 
     function showSlide(index) {
@@ -707,81 +748,67 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    function openInvitation() {
+    function stopAutoplay() {
+      clearInterval(slideTimer);
+      autoplayActive = false;
+      document.getElementById("autoplayToggle").textContent = "تشغيل تلقائي";
+    }
+
+    function startAutoplay() {
+      clearInterval(slideTimer);
+      if (currentSlide === slides.length - 1) showSlide(0);
+      autoplayActive = true;
+      document.getElementById("autoplayToggle").textContent = "إيقاف التلقائي";
+      slideTimer = setInterval(() => {
+        const next = currentSlide + 1;
+        showSlide(next);
+        if (next === slides.length - 1) stopAutoplay();
+      }, 5000);
+    }
+
+    function openInvitation(automatic = false) {
       clearInterval(autoTimer);
       opening.hidden = true;
       invitation.classList.add("show");
+      document.getElementById("autoplayToggle").hidden = false;
       showSlide(0);
+      if (automatic) startAutoplay();
     }
 
-    document.getElementById("openManual").addEventListener("click", openInvitation);
+    document.getElementById("openManual").addEventListener("click", () => openInvitation());
     document.getElementById("openAutomatic").addEventListener("click", () => {
       autoSeconds = 4;
       document.getElementById("autoStatus").textContent = `سيفتح العرض خلال ${autoSeconds} ثوانٍ`;
       document.getElementById("openAutomatic").disabled = true;
       autoTimer = setInterval(() => {
         autoSeconds -= 1;
-        if (autoSeconds <= 0) openInvitation();
+        if (autoSeconds <= 0) openInvitation(true);
         else document.getElementById("autoStatus").textContent = `سيفتح العرض خلال ${autoSeconds} ثوانٍ`;
       }, 1000);
     });
 
-    document.getElementById("prevSlide").addEventListener("click", () => showSlide(currentSlide - 1));
+    document.getElementById("prevSlide").addEventListener("click", () => {
+      stopAutoplay();
+      showSlide(currentSlide - 1);
+    });
     document.getElementById("nextSlide").addEventListener("click", () => {
+      stopAutoplay();
       showSlide(currentSlide === slides.length - 1 ? 0 : currentSlide + 1);
+    });
+    document.getElementById("autoplayToggle").addEventListener("click", () => {
+      if (autoplayActive) stopAutoplay();
+      else startAutoplay();
     });
     document.addEventListener("keydown", event => {
       if (!invitation.classList.contains("show")) return;
-      if (event.key === "ArrowRight") showSlide(currentSlide + 1);
-      if (event.key === "ArrowLeft") showSlide(currentSlide - 1);
-    });
-
-    let audioContext;
-    let musicTimer;
-    let melodyStep = 0;
-    const melody = [293.66, 369.99, 440, 369.99, 329.63, 293.66, 246.94, 293.66];
-
-    function tone(frequency, start, duration, volume) {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(volume, start + .25);
-      gain.gain.linearRampToValueAtTime(0, start + duration);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start(start);
-      oscillator.stop(start + duration);
-    }
-
-    function playMelody() {
-      const now = audioContext.currentTime;
-      tone(melody[melodyStep % melody.length], now, 2.1, .035);
-      if (melodyStep % 4 === 0) tone(melodyStep % 8 === 0 ? 146.83 : 130.81, now, 3.8, .012);
-      melodyStep += 1;
-    }
-
-    document.getElementById("musicToggle").addEventListener("click", async () => {
-      const button = document.getElementById("musicToggle");
-      if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = undefined;
-        button.textContent = "الموسيقى ♪";
-        button.setAttribute("aria-pressed", "false");
-        return;
+      if (event.key === "ArrowRight") {
+        stopAutoplay();
+        showSlide(currentSlide + 1);
       }
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        button.textContent = "غير مدعومة";
-        return;
+      if (event.key === "ArrowLeft") {
+        stopAutoplay();
+        showSlide(currentSlide - 1);
       }
-      audioContext = audioContext || new AudioContextClass();
-      await audioContext.resume();
-      playMelody();
-      musicTimer = setInterval(playMelody, 2200);
-      button.textContent = "إيقاف ♪";
-      button.setAttribute("aria-pressed", "true");
     });
 
     function tick() {

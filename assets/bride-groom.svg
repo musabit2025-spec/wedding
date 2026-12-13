@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">العروسان</title>
+  <desc id="desc">رسم فني لعروسين في مشهد احتفالي؛ الشخصيات ظلية بلا ملامح وجه.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#211024"/>
+      <stop offset=".58" stop-color="#49233d"/>
+      <stop offset="1" stop-color="#090611"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#fff0bd"/>
+      <stop offset=".48" stop-color="#c89d50"/>
+      <stop offset="1" stop-color="#f4dfa5"/>
+    </linearGradient>
+    <linearGradient id="dress" x2="0" y2="1">
+      <stop stop-color="#fff5da"/>
+      <stop offset="1" stop-color="#c8a86d"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <circle cx="450" cy="425" r="260" fill="none" stroke="#d4ad62" stroke-opacity=".4" stroke-width="3"/>
+  <circle cx="450" cy="425" r="235" fill="none" stroke="#f1d99a" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M450 95c35 48 80 55 130 27-9 58-43 92-94 101m-36-128c-35 48-80 55-130 27 9 58 43 92 94 101" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <g fill="#f1d99a">
+    <circle cx="185" cy="240" r="5"/><circle cx="710" cy="245" r="5"/>
+    <circle cx="240" cy="330" r="4"/><circle cx="665" cy="350" r="4"/>
+    <circle cx="165" cy="470" r="4"/><circle cx="750" cy="475" r="4"/>
+  </g>
+  <!-- Faceless silhouettes, framed as a wedding portrait. -->
+  <path d="M283 1030c13-174 44-310 109-400 24-34 46-54 58-54s34 20 58 54c65 90 96 226 109 400z" fill="url(#dress)"/>
+  <path d="M383 555c0-72 28-123 67-123s67 51 67 123c0 65-28 109-67 109s-67-44-67-109z" fill="#271628"/>
+  <path d="M383 540c0-89 30-143 67-143s67 54 67 143c-17-31-35-44-67-44s-50 13-67 44z" fill="#0b0810"/>
+  <path d="M368 670c-55 45-85 112-110 202-12 44-20 99-26 158h102c4-99 17-201 65-284z" fill="#342033"/>
+  <path d="M532 670c55 45 85 112 110 202 12 44 20 99 26 158H566c-4-99-17-201-65-284z" fill="#342033"/>
+  <path d="M445 665v278" stroke="#d4ad62" stroke-opacity=".8" stroke-width="4"/>
+  <path d="M320 1018c47-37 84-45 130-45s83 8 130 45" fill="none" stroke="#fff0bd" stroke-width="3"/>
+  <path d="M155 1030h590" stroke="url(#gold)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">مجلس احتفال سوداني</title>
+  <desc id="desc">رسم ظلي لضيوف سودانيين من الخلف في مجلس احتفال؛ لا تظهر أي ملامح للوجوه.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#32142d"/>
+      <stop offset="1" stop-color="#090611"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#f1d99a"/>
+      <stop offset="1" stop-color="#b98248"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2="0" y2="1">
+      <stop stop-color="#e7d3a2"/>
+      <stop offset="1" stop-color="#a67f48"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <path d="M100 560V220h700v340M160 560V270h580v290" fill="none" stroke="#d4ad62" stroke-opacity=".52" stroke-width="4"/>
+  <path d="M125 560h650M170 500h560M170 420h560" stroke="#f1d99a" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M80 760h740l-50 150H130z" fill="#57293b" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M130 910h640v56H130z" fill="#2b1629" stroke="#c79b5a" stroke-width="4"/>
+  <g stroke="#d4ad62" stroke-width="4">
+    <path d="M120 966v76m660-76v76"/>
+    <path d="M128 775h642" stroke="#f1d99a" stroke-width="3"/>
+  </g>
+  <!-- Seated guests are shown from behind; no facial features are drawn. -->
+  <g>
+    <path d="M170 707c0-57 31-96 78-96s78 39 78 96v61H170z" fill="#e1cfaa"/>
+    <path d="M179 653c9-65 107-73 137-14-35-16-83-14-137 14z" fill="#4a283e"/>
+    <path d="M188 768v112h45V777m45-9v112h44V768" fill="#e1cfaa"/>
+    <path d="M386 698c0-62 34-103 83-103s83 41 83 103v70H386z" fill="#344c48"/>
+    <path d="M402 629c16-65 107-71 135-7-39-20-93-17-135 7z" fill="#d9c18c"/>
+    <path d="M405 768v112h47V774m48-6v112h47V768" fill="#344c48"/>
+    <path d="M604 707c0-57 31-96 78-96s78 39 78 96v61H604z" fill="#734550"/>
+    <path d="M611 651c17-60 105-67 137-9-40-18-91-16-137 9z" fill="#d6b985"/>
+    <path d="M622 768v112h44V777m45-9v112h44V768" fill="#734550"/>
+  </g>
+  <path d="M450 120c30 42 60 42 90 0m-90 0c-30 42-60 42-90 0" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <g fill="#f1d99a">
+    <circle cx="190" cy="315" r="7"/><circle cx="710" cy="315" r="7"/>
+    <circle cx="245" cy="360" r="5"/><circle cx="655" cy="360" r="5"/>
+  </g>
+</svg>
