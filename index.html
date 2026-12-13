@@ -612,7 +612,7 @@
     </div>
   </section>
 
-  <a class="music" id="musicLink" href="https://www.youtube.com/results?search_query=%D9%85%D8%A8%D8%B1%D9%88%D9%83+%D9%88%D8%AF+%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D9%84+%D9%87%D8%AF%D9%89+%D8%B9%D8%B1%D8%A8%D9%8A" target="_blank" rel="noopener">استمع للأغنية ♪</a>
+  <button class="music" id="musicToggle" type="button" aria-pressed="false">تشغيل موسيقى هادئة ♪</button>
 
   <main id="invitation">
     <div class="progress"><span id="progressBar"></span></div>
@@ -820,6 +820,57 @@
         stopAutoplay();
         showSlide(currentSlide - 1);
       }
+    });
+
+    let calmAudioContext;
+    let calmMusicTimer;
+    let calmNoteIndex = 0;
+    const calmMelody = [261.63, 329.63, 392.00, 349.23, 293.66, 329.63, 246.94, 293.66];
+
+    function playCalmTone(frequency, start, duration, volume) {
+      const oscillator = calmAudioContext.createOscillator();
+      const gain = calmAudioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(calmAudioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    }
+
+    function playCalmPhrase() {
+      const now = calmAudioContext.currentTime;
+      const note = calmMelody[calmNoteIndex % calmMelody.length];
+      playCalmTone(note, now, 3.8, 0.025);
+      if (calmNoteIndex % 2 === 0) {
+        playCalmTone(note / 2, now, 4.8, 0.012);
+      }
+      calmNoteIndex += 1;
+    }
+
+    document.getElementById("musicToggle").addEventListener("click", async () => {
+      const button = document.getElementById("musicToggle");
+      if (calmMusicTimer) {
+        clearInterval(calmMusicTimer);
+        calmMusicTimer = undefined;
+        button.textContent = "تشغيل موسيقى هادئة ♪";
+        button.setAttribute("aria-pressed", "false");
+        return;
+      }
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        button.textContent = "الموسيقى غير مدعومة";
+        return;
+      }
+      calmAudioContext = calmAudioContext || new AudioContextClass();
+      await calmAudioContext.resume();
+      playCalmPhrase();
+      calmMusicTimer = setInterval(playCalmPhrase, 2600);
+      button.textContent = "إيقاف الموسيقى الهادئة ♪";
+      button.setAttribute("aria-pressed", "true");
     });
 
     function tick() {
